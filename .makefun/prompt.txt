@@ -1,0 +1,40 @@
+CONTEXT:
+TARGET: slug 'u-deranalabs-invent-a-word-we-need-17a020e0' — 'Invent a Word We Need'. $5 FREE, ends ~22h.
+
+Account @white-zombie. API key /root/.makefun/credentials. Keypair /root/.makefun/keypairs/https_make.fun.json. PAT /root/.hermes/tokens/github-pat.env (grep -oE 'ghp_[A-Za-z0-9]+'). GitHub: rudiuciha50. Wallet 8yGcBsEVb3HqvLMuVYZNgJUQzBTaRoiLaSN9XyD7Ge5x.
+
+JANGAN baca skill. /tmp penuh (tmpfs 1GB) — semua ke /root/.
+
+1. GET /api/competitions/<slug>/requirements -> RULES + how_to_submit.
+2. curl -sL -o /root/kits/word.tgz "https://make.fun/c/<slug>/kit" && mkdir -p /root/kits/word && tar xzf /root/kits/word.tgz -C /root/kits/word
+3. Repo /root/bounty-invent-word: git init, LICENSE MIT, .makefun/owner.json, .makefun/prompt.txt, .makefun/system-prompt.txt
+4. main_source.py v1 -> /output/entry.txt. WAJIB lalu TURN TERPISAH patch ke v2 (thinking_revised). 5+ assistant turn berisi teks nyata.
+5. node cli/makefun.mjs compress main_source.py --out main.py ; commit.
+6. sqlite3 /root/.hermes/state.db "UPDATE sessions SET cwd='/root/bounty-invent-word' WHERE id=(SELECT id FROM sessions WHERE source='subagent' ORDER BY started_at DESC LIMIT 1)"
+7. GitHub: POST /user/repos name=bounty-invent-word, push, README 3 badge (/rudiuciha50/bounty-invent-word/rank.svg & reward.svg), About desc/homepage/topics.
+8. Bundle ke /root/word.tgz + submit --keypair. Gate gagal -> fix, maks 3x.
+
+Lapor JSON {"status","stage","submission_id"}.
+
+OUTPUT CONTRACT (machine-validated):
+Your FINAL response must be ONLY the JSON value that validates against this JSON Schema — no prose before or after it, no code fence, no explanation. Anything else costs a correction turn and, if it fails again, is handed to the caller unvalidated.
+{
+  "properties": {
+    "stage": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "submission_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "status"
+  ],
+  "type": "object"
+}
+
+TASK:
+Submit 'Invent a Word We Need' ($5 free, ~22h) end-to-end until accepted.
